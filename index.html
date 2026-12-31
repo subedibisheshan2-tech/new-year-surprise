@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little New Year Surprise ✨</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #080817;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+    radial-gradient(circle at 15% 20%, #663a8c44, transparent 40%),
+    radial-gradient(circle at 85% 75%, #145c7950, transparent 40%);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.5); }
+    to { opacity: 1; transform: scale(1.8); }
+}
+
+.hero {
+    min-height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #d8b5ff;
+    letter-spacing: 5px;
+    font-size: 11px;
+    animation: appear 1s ease;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 9vw, 95px);
+    margin: 25px 0 10px;
+    background: linear-gradient(90deg, #fff, #f8cb7b, #e3a5ff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradient 4s infinite alternate, appear 1.5s ease;
+}
+
+@keyframes gradient {
+    to { background-position: 100%; }
+}
+
+.year {
+    font-size: clamp(75px, 17vw, 150px);
+    font-weight: 800;
+    color: #f6ca7c;
+    text-shadow: 0 0 40px #f6ca7c77;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+.hero p {
+    color: #c5c3db;
+    max-width: 600px;
+    line-height: 2;
+    font-size: 14px;
+    margin: 20px 0 30px;
+}
+
+button {
+    border: none;
+    background: linear-gradient(90deg, #f6ca7c, #e5a8e9);
+    color: #191327;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #e5a8e988;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+section {
+    padding: 85px 20px;
+    text-align: center;
+}
+
+.heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 45px);
+    color: #f6d18d;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #aaaac4;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+.cards {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    width: 280px;
+    padding: 30px 25px;
+    border-radius: 22px;
+    border: 1px solid #ffffff20;
+    background: #ffffff0b;
+    backdrop-filter: blur(12px);
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #e5b4ff;
+}
+
+.emoji {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #f6d18d;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c4c3d5;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Special wishes */
+
+.special {
+    max-width: 750px;
+    margin: auto;
+    padding: 45px 30px;
+    border: 1px solid #e4b2ff33;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ffffff12, #9b65bc18);
+    backdrop-filter: blur(15px);
+}
+
+.special p {
+    color: #d5d2e7;
+    line-height: 2.1;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.highlight {
+    color: #f6cd86;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-top: 25px;
+}
+
+/* Fun wishes */
+
+.fun {
+    max-width: 650px;
+    margin: 15px auto;
+    padding: 20px;
+    background: #ffffff0b;
+    border: 1px solid #ffffff13;
+    border-radius: 15px;
+    color: #ded1f8;
+    transition: .3s;
+}
+
+.fun:hover {
+    transform: translateX(8px);
+    background: #ffffff16;
+}
+
+/* Final surprise */
+
+.final {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+#secret {
+    display: none;
+    max-width: 650px;
+    padding: 35px;
+    margin: 35px auto;
+    border: 1px solid #f6ca7c66;
+    border-radius: 22px;
+    background: #f6ca7c0d;
+    color: #e9dfed;
+    line-height: 2.1;
+    animation: appear .8s ease;
+}
+
+footer {
+    padding: 35px 20px;
+    border-top: 1px solid #ffffff15;
+    text-align: center;
+    color: #8988a5;
+    font-size: 12px;
+}
+
+/* Floating particles */
+
+.particle {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: rise 7s linear forwards;
+    z-index: 5;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Fireworks */
+
+.spark {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10;
+    animation: explode 1.1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+    }
+}
+
+@media(max-width:600px) {
+    section { padding: 65px 15px; }
+    .special { padding: 30px 20px; }
+    .hero p { font-size: 13px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- OPENING -->
+
+<div class="hero">
+
+    <div class="eyebrow">A LITTLE SURPRISE FOR YOU ✨</div>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <p>
+        A fresh beginning, new dreams, unexpected opportunities
+        and 365 new chances to make beautiful memories.
+        Here's a little something to welcome your year!
+    </p>
+
+    <button onclick="document.getElementById('wishes').scrollIntoView({behavior:'smooth'})">
+        Let's Begin ✨
+    </button>
+
+</div>
+
+<!-- WISHES FOR HER AND FAMILY -->
+
+<section id="wishes">
+
+    <h2 class="heading">Wishing You The Best 🌷</h2>
+
+    <p class="subtitle">
+        May this year be kinder, brighter and more beautiful.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🌸</div>
+            <h3>Happiness</h3>
+            <p>
+                May your days be filled with genuine smiles,
+                wonderful moments and countless reasons to be happy.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💖</div>
+            <h3>Health & Long Life</h3>
+            <p>
+                May you and your loved ones enjoy good health,
+                longevity, peace and a life full of beautiful moments.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏡</div>
+            <h3>Family Blessings</h3>
+            <p>
+                May your home always be filled with love,
+                togetherness, prosperity and endless blessings.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🎯</div>
+            <h3>Success</h3>
+            <p>
+                May every dream get closer, every effort count
+                and every challenge make you stronger.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🍀</div>
+            <h3>Good Fortune</h3>
+            <p>
+                May luck surprise you in the most beautiful ways
+                and bring opportunities you never expected.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌈</div>
+            <h3>Beautiful Days</h3>
+            <p>
+                May the coming year give you stories worth telling
+                and memories worth keeping forever.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SUBTLE SPECIAL MESSAGE -->
+
+<section>
+
+    <h2 class="heading">A Little Wish Of My Own... 🌙</h2>
+
+    <p class="subtitle">
+        Something I genuinely hope happens this year.
+    </p>
+
+    <div class="special">
+
+        <div class="emoji">✨</div>
+
+        <p>
+            I hope 2027 brings us some unexpected opportunities
+            and beautiful moments.
+        </p>
+
+        <p>
+            And honestly, I hope luck puts us in the same place,
+            at the right time, giving us a chance to experience
+            some of the biggest moments of our lives together.
+        </p>
+
+        <p>
+            Maybe we'll get to share the same campus,
+            the same journey, and a few unforgettable memories.
+        </p>
+
+        <p>
+            Well, let's leave a little room for destiny
+            to do its magic. ;)
+        </p>
+
+        <div class="highlight">
+            Some coincidences are worth wishing for. 🌙
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FUN SECTION -->
+
+<section>
+
+    <h2 class="heading">A Few New Year Predictions 😂</h2>
+
+    <p class="subtitle">
+        Just some scientifically unverified predictions!
+    </p>
+
+    <div class="fun">
+        😂 More smiles, fewer unnecessary worries.
+    </div>
+
+    <div class="fun">
+        📚 More achievements and hopefully some good academic news!
+    </div>
+
+    <div class="fun">
+        🍀 Luck finally deciding to cooperate with us.
+    </div>
+
+    <div class="fun">
+        🤣 Random conversations that somehow become unforgettable.
+    </div>
+
+    <div class="fun">
+        ✨ At least one unexpected event that makes the whole year special.
+    </div>
+
+</section>
+
+<!-- FINAL SECRET -->
+
+<div class="final">
+
+    <h2 class="heading">Before You Go... 💌</h2>
+
+    <p class="subtitle">
+        One last little wish for your new year.
+    </p>
+
+    <button onclick="reveal()">
+        There's A Little More ✨
+    </button>
+
+    <div id="secret">
+
+        <h2 style="font-family:'Playfair Display'; color:#f6ca7c;">
+            A Wish For 2027 ❤️
+        </h2>
+
+        <p style="margin-top:20px;">
+
+            May this year be one of the most beautiful
+            chapters of your life.
+
+            <br><br>
+
+            May your family always stay healthy and happy,
+            may your dreams come true, and may life bring
+            you more happiness than you ever expected.
+
+            <br><br>
+
+            And if the universe is listening,
+            I have one little request:
+            let some of our wishes turn into reality.
+
+            <br><br>
+
+            Here's to unexpected opportunities,
+            beautiful memories and a year full of surprises.
+
+            <br><br>
+
+            <strong style="color:#f6ca7c; font-size:21px;">
+                HAPPY NEW YEAR 2027! 🎆
+            </strong>
+
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    A little wish, a little hope, and a lot of good vibes. ❤️
+    <br><br>
+    Welcome 2027 ✨
+</footer>
+
+<script>
+
+// Stars
+
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 120; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+}
+
+// Floating particles
+
+function createParticle() {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    const symbols = ["✨", "💫", "🌟", "💖"];
+
+    particle.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.fontSize = (12 + Math.random() * 15) + "px";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 7000);
+}
+
+setInterval(createParticle, 900);
+
+// Fireworks
+
+function fireworks() {
+
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight * .7;
+
+    const colors = ["#ffcf70", "#ff72b6", "#a995ff", "#ffffff"];
+
+    for(let i = 0; i < 30; i++) {
+
+        const spark = document.createElement("div");
+
+        spark.className = "spark";
+
+        spark.style.left = x + "px";
+        spark.style.top = y + "px";
+
+        spark.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = i / 30 * Math.PI * 2;
+        const distance = 60 + Math.random() * 110;
+
+        spark.style.setProperty(
+            "--x", Math.cos(angle) * distance + "px"
+        );
+
+        spark.style.setProperty(
+            "--y", Math.sin(angle) * distance + "px"
+        );
+
+        document.body.appendChild(spark);
+
+        setTimeout(() => spark.remove(), 1200);
+    }
+}
+
+setInterval(fireworks, 3000);
+
+// Final surprise
+
+function reveal() {
+
+    const secret = document.getElementById("secret");
+
+    secret.style.display = "block";
+
+    secret.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    for(let i = 0; i < 5; i++) {
+        setTimeout(fireworks, i * 350);
+    }
+}
+
+</script>
+
+</body>
+</html>
